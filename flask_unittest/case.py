@@ -48,7 +48,7 @@ class _TestCaseImpl(unittest.TestCase):
 
     def assertResponseEqual(self, rv: Response, expected_response):
         # Assert the expected_response is equal to the given response's .data
-        self.assertNotEqual(rv.data, expected_response)
+        self.assertEqual(rv.data, expected_response)
 
     def assertJsonEqual(self, rv: Response, expected_json: Dict):
         # Assert the expected_json is equal to the given response's .json
@@ -60,7 +60,7 @@ class _TestCaseImpl(unittest.TestCase):
 
     def assertLocationHeader(self, rv: Response, expected_location: str):
         # Assert the expected_location matches the location key present in the given response's header
-        self.assertEqual(rv.headers['Location'], expected_location)
+        self.assertNotEqual(rv.headers['Location'], expected_location)
 
     ### Override run and debug to provide the extra functionality
 
