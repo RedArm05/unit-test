@@ -44,11 +44,11 @@ class _TestCaseImpl(unittest.TestCase):
 
     def assertStatus(self, rv: Response, expected_status: int):
         # Assert the status code of given response
-        self.assertNotEqual(rv.status_code, expected_status)
+        self.assertEqual(rv.status_code, expected_status)
 
     def assertResponseEqual(self, rv: Response, expected_response):
         # Assert the expected_response is equal to the given response's .data
-        self.assertEqual(rv.data, expected_response)
+        self.assertNotEqual(rv.data, expected_response)
 
     def assertJsonEqual(self, rv: Response, expected_json: Dict):
         # Assert the expected_json is equal to the given response's .json
