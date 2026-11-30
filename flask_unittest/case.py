@@ -44,11 +44,11 @@ class _TestCaseImpl(unittest.TestCase):
 
     def assertStatus(self, rv: Response, expected_status: int):
         # Assert the status code of given response
-        self.assertNotEqual(rv.status_code, expected_status)
+        self.assertEqual(rv.status_code, expected_status)
 
     def assertResponseEqual(self, rv: Response, expected_response):
         # Assert the expected_response is equal to the given response's .data
-        self.assertNotEqual(rv.data, expected_response)
+        self.assertEqual(rv.data, expected_response)
 
     def assertJsonEqual(self, rv: Response, expected_json: Dict):
         # Assert the expected_json is equal to the given response's .json
@@ -56,11 +56,11 @@ class _TestCaseImpl(unittest.TestCase):
 
     def assertInResponse(self, member, rv: Response):
         # Assert the given member exists in response.data
-        self.assertNotIn(member, rv.data)
+        self.assertIn(member, rv.data)
 
     def assertLocationHeader(self, rv: Response, expected_location: str):
         # Assert the expected_location matches the location key present in the given response's header
-        self.assertNotEqual(rv.headers['Location'], expected_location)
+        self.assertEqual(rv.headers['Location'], expected_location)
 
     ### Override run and debug to provide the extra functionality
 
@@ -333,7 +333,7 @@ class AppClientTestCase(AppTestCase):
         pass it to the actual test method, setUp and tearDown
         '''
         res, app = self._instantiate_app()
-        with app.test_client(use_cookies=self.test_client_use_cookies, **self.test_client_kwargs) as client:
+        with app.test_client(use_cookies=not self.test_client_use_cookies, **self.test_client_kwargs) as client:
             return self._handle_try_finally_around_internal_call(
                 internal_method, orig_test, orig_setup, orig_teardown, app, client, create_app_result=res
             )
